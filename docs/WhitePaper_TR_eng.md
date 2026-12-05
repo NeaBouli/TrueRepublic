@@ -322,6 +322,34 @@ dependency, second chain or token, or bridge commitment. See the
 
 ---
 
+### 3.8 Domain Namespaces
+TrueRepublic supports optional Domain Namespaces to allow organizations to manage multiple independent domains under a common organizational identity.
+A namespace is reserved and managed by its owner. The owner of a namespace has the exclusive right to create additional domains within that namespace.
+For example, an organization that owns the namespace my_domain could create and manage the following domains:
+- my_domain
+- my_domain.mexico
+- my_domain.spain
+The namespace establishes organizational ownership and naming consistency, but does not create a hierarchy of governance or authority.
+Independence of domains
+Every domain within a namespace remains fully independent and maintains its own:
+- Members and member ranking: Each domain has its own member list and ranking. Members must always remain rateable within their respective domain.
+- Administration: Each domain has its own administrator, who can be elected by its members or appointed according to the domain's configuration.
+- Governance: Each domain defines its own governance rules, voting mechanisms and decision-making processes.
+- Permissions: Each domain maintains its own permission register and access-control configuration.
+- Configuration: Each domain can independently configure its available options and operational parameters.
+No inheritance of authority
+Ownership of a namespace does not grant administrative rights over the domains within it.
+In particular:
+- The namespace owner does not automatically become an administrator of the domains within the namespace.
+- Administrative rights and permissions are never inherited from the namespace or another domain.
+- Decisions made in one domain do not automatically affect other domains within the same namespace.
+- Each domain remains responsible for its own administration and governance.
+The namespace owner is responsible only for managing the namespace and creating domains within it. Once created, each domain operates independently according to its own rules.
+Principle
+A Domain Namespace provides organizational ownership and naming consistency, not hierarchical governance.
+This allows organizations, companies, political parties or international communities to operate multiple related but autonomous domains without compromising the independence and self-governance of their members.
+
+
 ## 4 Anonymity & Onboarding
 
 All user activities on the issue and suggestion list such as votes, ratings and suggestions are anonymous. Only the respective user knows what activities he has performed, as the system does not store the relation between avatar name and representation on the blockchain. This is possible because the onboarding process takes place in two separate steps.
