@@ -387,25 +387,45 @@ TRChain is a decentralised cross-chain liquidity protocol which uses the Tenderm
 
 ---
 
-## 7 Nodes
+## 7. Nodes and Proof of Domain (PoD)
 
-TRNodes service the TRChain network, of which there is intended to be initially 7, but can scale to 175+. The design goal of TRChain is such that anyone can join the network with the required funds (permission-less) and be anonymous. TRChain takes this a step further by ensuring, that funds were earned at a Domain (Proof of Domain = PoD) and not bought.
+TRChain is initially designed to operate with seven nodes, with the capacity to scale as the network grows. Its objective is to enable permissionless participation while preserving anonymity and decentralization.
 
-Proof of Stake (PoS) serves as a consensus mechanism in blockchain networks such as Ethereum, where participants deposit a certain amount of cryptocurrency (stake) as collateral to qualify as a validator and earn rewards. Slashing acts as a penalty for validators' misconduct, involving the confiscation of a portion of their staked cryptocurrency. While PoS boasts benefits such as energy efficiency and reduced hardware costs compared to Proof of Work, it faces centralization risks; because only a minority of validators operate with their own capital and bear the associated risks themselves. The majority of validators has received their capital through a process known as "delegated staking".
+To achieve this, TrueRepublic introduces Proof of Domain (PoD) as an economic complement to Proof of Stake (PoS). PoD ensures that validator eligibility is backed by verifiable economic activity within the TrueRepublic ecosystem rather than simply purchased or borrowed capital.
 
-Delegated staking allows users who cannot afford their own stake to participate in network rewards by delegating their Ether to validators. However, unlike validators, they have no direct influence on network governance. This threatens the neutrality and permissionlessness of the network as power is concentrated in a limited number of actors.
+# Addressing PoS Centralization
 
-TrueRepublic's domain structure allows the introduction of two additional simple regulations to mitigate centralization risks:
+Although PoS is energy-efficient and requires less hardware than Proof of Work, it can concentrate staking power among validators and external capital providers. Delegated staking increases accessibility but allows participants to earn rewards without directly operating validators, potentially concentrating network influence.
 
-1. Staking amounts must originate from a domain wallet directly.
-2. The total transfer from a domain to the staking address should not exceed 10% of the domain's overall total payouts.
+PoD addresses this issue by requiring qualifying PNYX to originate from genuine economic activity within a Domain.
 
-The first regulation discourages investors from merely buying or lending large amounts of coins to establish numerous nodes. Instead, coins must be earned within a domain through ratings to make them qualify as a stake, ensuring that only active users become node operators later on. In addition, this regulation prevents delegated staking, as borrowed coins don't qualify.
+# Two Fundamental PoD Rules
 
-The second rule makes it very difficult and costly to circumvent the first rule: investors cannot simply buy coins and create a "fake domain" to "launder" their coins.
+1. Domain Origin and Direct Transfer
 
-In summary, while delegated PoS can lead to a decrease in coin supply and an increase in price, it comes at the expense of decentralization. Networks with real use cases do not require delegated PoS to create artificial demand at the expense of decentralization. POD offers these networks the ability to achieve security, decentralization and low energy consumption.
+Only PNYX transferred directly from a Domain treasury wallet to a validator's staking address qualifies for PoD. Purchased tokens, intermediary transfers and subsequently transferred tokens are NOT eligible.
 
+This ensures verifiable token provenance and prevents investors from using purchased or borrowed PNYX to establish validator eligibility.
+
+2. Staking Allocation Limit
+
+A Domain can allocate a maximum of 10% of its cumulative payouts to validator staking addresses.
+
+This ties staking capacity to actual economic activity and reward distribution. It also discourages artificial Domains created solely to generate staking eligibility, as meaningful staking capacity requires sufficient qualifying payouts.
+
+3. Domain Age and Economic Activity Requirement
+
+A Domain must have been continuously active for at least 12 months, with payouts generated through RateToEarn and VoteToEarn occurring every month, before qualifying for PoD validator staking.
+
+The second and third rules makes it very difficult and costly to circumvent the first rule: investors cannot simply buy coins and create a "fake domain" to "launder" their coins.
+
+# Economic Rationale
+
+Through mechanisms such as PayToPut, RateToEarn and VoteToEarn, Domains generate economic activity and distribute PNYX rewards. A limited portion of these payouts can support TRChain validators.
+
+By enforcing direct treasury transfers and the 10% allocation limit, PoD makes validator eligibility dependent on verifiable ecosystem participation rather than purchased, borrowed or externally supplied capital.
+
+Ultimately, PoD complements Proof of Stake by connecting network security to real economic activity, limiting stake concentration and preserving TRChain's permissionless, decentralized and energy-efficient design.
 ---
 
 ## 8 Appendix
@@ -420,7 +440,7 @@ This chapter describes the calculation of prizes and rewards for activities rela
 |--------|-------------|-------|
 | c_dom | Factor to calculate the initial coin-load needed to open a domain | 2 |
 | c_put | Factor for put price (open issue, put suggestion) | 15 |
-| stake | Minimum stake | 100,000 PNYX |
+| stake | Minimum stake | 21,000 PNYX |
 | supplymax | Fix max PNYX supply | **21 million** |
 | c_earn | Factor for rewards (voting, stoning) | 1,000 |
 | apy_dom | Initial interest rate for domain coin release per year | 0.25 |
