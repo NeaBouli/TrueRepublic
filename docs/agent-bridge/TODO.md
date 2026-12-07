@@ -1,5 +1,17 @@
 # Recovery Queue
 
+## Open - GH-383 minimum validator stake 100,000 → 21,000 PNYX (code repair)
+
+- [ ] Decide upgrade handler versus fresh genesis, including handling of
+  jailed or under-staked records that cross the new threshold.
+- [ ] Change `token/denom.go`; derive `genesisevidence` StakeUnit from it.
+- [ ] Add boundary/power tests; pass required verification and the
+  multi-validator matrix.
+- [ ] Complete the security review (Sybil cost, validator-set size, power bounds).
+- [ ] Update docs/wiki and fix the whitepaper `#7-nodes` contents link.
+
+---
+
 ## Completed - GH-331/GH-348 dependency-security remediation on main
 
 - [x] Patch brace-expansion via the existing override (PR #332).

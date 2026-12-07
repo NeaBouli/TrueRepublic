@@ -1,5 +1,17 @@
 # TrueRepublic Agent Bridge
 
+## 2026-12-07 GH383 minimum validator stake 21,000 PNYX → open, not implemented
+
+- Owner decision (Gio): minimum validator stake is 21,000 PNYX per node. Code
+  on main 329f667 still enforces 100,000; the whitepaper (#381) says 21,000.
+- Code repair is tracked in issue #383. Change `token/denom.go` and the separate
+  hardcoded `genesisevidence/types.go` StakeUnit together.
+- Consensus-breaking: StakeMin is also the voting-power unit. Needs an upgrade
+  or fresh-genesis decision and a security review before implementation merges.
+- Security Scan on main is red (#364). No code, test or rollout change here.
+
+---
+
 ## 2026-10-04 EEST GH350A landing/status refresh → independent review
 
 - Landing, status.json, README and SECURITY_NOTES now match exact main
