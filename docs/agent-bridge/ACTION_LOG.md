@@ -1,5 +1,11 @@
 # Action Log
 
+## 2026-12-07 - GH383 ticket for the 21,000 PNYX minimum stake
+
+- Opened issue #383 from main 329f667 after the owner decision; recorded it in
+  BRIDGE.md and TODO.md. Documentation only; no code or test change. Go, client
+  and contract suites NOT RUN.
+
 ## 2026-10-04 - GH350A landing and status reconciliation
 
 - From exact main 52aee79f (after #332, #347 and #349): clean npm ci +
