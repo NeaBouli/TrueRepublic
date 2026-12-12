@@ -476,7 +476,7 @@ Reward for a single evaluation (VoteToEarn, RateToEarn):
 
 Price for putting content:
 
-> **eq.3:** `p_put = min(p_rew * c_put, p_rew * n_user)`
+> **eq.3:** `p_put = min(p_rew * c_put, p_rew * n_user)`+ (4 * fee * max(0, n_user - c_put))
 
 Amount of interest for a domain per time interval:
 
