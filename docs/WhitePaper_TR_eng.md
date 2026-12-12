@@ -399,7 +399,7 @@ Although PoS is energy-efficient and requires less hardware than Proof of Work, 
 
 PoD addresses this issue by requiring qualifying PNYX to originate from genuine economic activity within a Domain.
 
-# Two Fundamental PoD Rules
+# Three Fundamental PoD Rules
 
 1. Domain Origin and Direct Transfer
 
@@ -409,21 +409,30 @@ This ensures verifiable token provenance and prevents investors from using purch
 
 2. Staking Allocation Limit
 
-A Domain can allocate a maximum of 10% of its cumulative payouts to validator staking addresses.
+A Domain can allocate a maximum of 10% of its cumulative payouts to validator staking addresses. 
 
 This ties staking capacity to actual economic activity and reward distribution. It also discourages artificial Domains created solely to generate staking eligibility, as meaningful staking capacity requires sufficient qualifying payouts.
 
 3. Domain Age and Economic Activity Requirement
 
-A Domain must have been continuously active for at least 12 months, with payouts generated through RateToEarn and VoteToEarn occurring every month, before qualifying for PoD validator staking.
+A Domain must demonstrate at least 12 consecutive months of sustained economic activity before its treasury payouts can contribute toward Proof of Domain (PoD) validator staking eligibility.
+The Domain must generate recurring, protocol-authorized payouts (RateToEarn, VoteToEarn) throughout the entire 12-month qualification period.
+Only successfully settled, verifiable and eligible payouts recorded on-chain may count toward qualification.
+Monthly eligibility limit:
+Once a Domain has qualified producing PoD rewards for staking, its maximum eligible monthly payout volume for staking shall be determined by the average combined RateToEarn and VoteToEarn payout volume over the preceding 12 completed calendar months.
+So its average monthly payout volume over the preceding 12 months establishes the maximum payout volume threshold eligible for validator staking in each subsequent month.
+This threshold establishes the Domain's maximum monthly payout volume eligible to contribute toward PoD validator staking eligibility.
+Once this monthly threshold has been reached, additional payouts from that Domain during the same calendar month cannot contribute toward PoD staking eligibility.
+The eligibility threshold shall be recalculated automatically at the beginning of each subsequent calendar month, using the preceding 12 completed calendar months.
+Protocol enforcement:
 
-The second and third rules makes it very difficult and costly to circumvent the first rule: investors cannot simply buy coins and create a "fake domain" to "launder" their coins.
+The second and third rules makes it very difficult and resource-intensive (in terms of time and capital investment) to circumvent the first rule: investors cannot simply buy coins and create a "fake domain" to "launder" their coins.
+The protocol must independently calculate, record and enforce Domain qualification periods, historical payout averages and monthly eligibility limits using verifiable on-chain records.
+These requirements must be enforced deterministically at consensus level and must not depend on discretionary intervention by Domain administrators or validators.
 
 # Economic Rationale
 
-Through mechanisms such as PayToPut, RateToEarn and VoteToEarn, Domains generate economic activity and distribute PNYX rewards. A limited portion of these payouts can support TRChain validators.
-
-By enforcing direct treasury transfers and the 10% allocation limit, PoD makes validator eligibility dependent on verifiable ecosystem participation rather than purchased, borrowed or externally supplied capital.
+Through mechanisms such as PayToPut, RateToEarn and VoteToEarn, Domains generate economic activity and distribute PNYX rewards. By enforcing direct treasury transfers and the 10% allocation limit, PoD makes validator eligibility dependent on verifiable ecosystem participation rather than purchased, borrowed or externally supplied capital.
 
 Ultimately, PoD complements Proof of Stake by connecting network security to real economic activity, limiting stake concentration and preserving TRChain's permissionless, decentralized and energy-efficient design.
 ---
