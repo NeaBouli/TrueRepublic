@@ -518,3 +518,65 @@ Once that point is reached, the domain needs another payload to remain profitabl
 The idea behind the put price calculation (eq.3) is that the user who wants to make proposals has to pay for the evaluation of his ideas. The put price is a function of the VoteToEarn reward and the number of members in the domain. However, at larger domains with many users, this price would become very high. That's why the number of users considered in this calculation is constrained (c_put = 15). If the number of users is higher than c_put, the second part of (Eq. 3) ensures that the PayToPut price continues to rise, thereby preventing the larger domains from becoming empty.
 
 Most of the token release occurs via staking rewards (interest) for nodes (eq.5) or domains (eq.4). The release depends on the amount staked in node-wallets or the domain treasure as well as the respective APY. In addition, the domain interest is limited to the amount of payout during the respective time interval. This ensures that only active domains get rewarded.
+
+
+#### 8.15 Network Transaction Fees
+
+The TrueRepublic network uses a dynamic transaction fee mechanism that links the cost of network transactions to the fraction of PNYX coins that remain freely available. The following is a rough outline of what a fee calculation might look like; it serves to illustrate the underlying mechanism and is not intended as a binding specification. For the sake of simplicity, certain details, such as the calculation of averages across epochs for fee stability or the use of explicit fixed-point arithmetic, are not discussed here.
+
+The objective is to make transaction fees reflect the economic availability of PNYX. Coins committed to staking or allocated to domain treasuries are considered committed and are excluded from the freely available supply.
+
+Free coin supply:
+
+The freely available coin supply is calculated as:
+
+> **eq.6:** free = release - SumStakes - SumDomains
+
+Where:
+
+SumStakes: Total PNYX coins currently committed to network staking.
+
+SumDomains: Total PNYX coins allocated to domain treasuries.
+
+The fraction of freely available coins is:
+
+> **eq.7:** r = free / release
+
+Initial reference value
+
+After the initial coin distribution, the network records the initial free coin fraction:
+
+> **eq.8:** r_0 = free_0 / release_0
+
+This value serves as the permanent reference for calculating transaction fees and remains unchanged throughout the operation of the network.
+
+Transaction fee calculation
+
+The initial reference transaction fee is:
+
+> **eq.9:** ini_fee = 0.000001 PNYX
+
+The current network transaction fee is calculated proportionally to the change in the free coin fraction:
+
+> **eq.10:** fee = ini_fee * (r / r_0)
+
+Consequently:
+
+When the free coin fraction equals its initial value, the transaction fee remains at its initial value.
+
+When the free coin fraction decreases, transaction fees decrease proportionally.
+
+When the free coin fraction increases, transaction fees increase proportionally.
+
+**Economic rationale:**
+
+The idea behind this approach is to mitigate exchange rate fluctuations. If more PNYX become available, their value (measured in other currencies) decreases. Conversely, if fewer PNYX are available for purchase, their value increases.
+This mechanism establishes a direct relationship between the availability of PNYX and the cost of using the network.
+
+As more coins become committed to staking and domain treasuries, the freely available fraction decreases. Transaction fees consequently become lower, reducing the cost of participation in the TrueRepublic ecosystem.
+
+Conversely, when coins become freely available again, the free coin fraction increases and transaction fees rise accordingly.
+
+The mechanism is independent of token market prices and does not require an external price oracle. It is calculated entirely from on-chain token balances and supply information.
+
+The transaction fee is a protocol parameter calculated deterministically by all validators, ensuring consistent fee requirements throughout the network.
